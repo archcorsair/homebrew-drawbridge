@@ -14,10 +14,10 @@ cask "drawbridge" do
     end
   end
 
-  version "0.2.0"
+  version "0.3.0"
 
   on_macos do
-    sha256 "5c8a1f574efbdb8e66903048c52df13dc44159ec9d150793a55c5b23c0f62e6f"
+    sha256 "d7f85acbaa964cf1ab08dece7ea90d8dedcbfc7c3cc7ad11cb1801dee6df37f8"
     url "https://github.com/archcorsair/drawbridge/releases/download/v#{version}/drawbridge_#{version}_darwin_universal.tar.gz"
   end
 
@@ -35,13 +35,14 @@ cask "drawbridge" do
   # No zap stanza required
 
   caveats <<~EOS
-    drawbridge ships three parts that must be the same version: this CLI,
-    the agent inside your VM, and the privileged daemon on this Mac.
+    drawbridge ships parts that must be the same version: this CLI, the
+    agent inside your VM, the runtime wrapper in that VM if you ran
+    `drawbridge up --oci`, and the privileged daemon on this Mac.
 
     After every install or upgrade, run:
 
-      drawbridge up <vm>        # re-pushes the matching guest agent
-      sudo drawbridge install   # re-installs the matching root daemon
+      drawbridge up <vm>        # re-pushes the guest agent and any --oci wrapper
+      sudo drawbridge install   # re-installs the matching root daemon, keeping its -vm and pins (first time: add -vm <vm>)
 
     `drawbridge doctor` reports any remaining skew. Before removing this
     cask, run `sudo drawbridge uninstall` — brew does not manage the root
